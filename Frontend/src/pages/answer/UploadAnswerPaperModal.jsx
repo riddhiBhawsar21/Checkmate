@@ -1,30 +1,85 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { X, Upload, User, BookOpen, Calendar, Clock, Award, FileCheck, AlertCircle, CheckCircle } from "lucide-react";
+import axios from "axios";
 
 const examTypes = ["Final Exam", "Mid Term", "Quiz", "Assignment", "Test"];
-const subjects = ["Mathematics", "Physics", "Chemistry", "Biology", "Computer Science", "English", "History", "Geography"];
-const classes = ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"];
 
 export default function UploadAnswerPaperModal({ open, onClose, onSave, editData }) {
   const [formData, setFormData] = useState({
     studentName: editData?.studentName || "",
     studentId: editData?.studentId || "",
-    className: editData?.className || "",
+    className: editData?.class?._id || editData?.className || "",
     subject: editData?.subject || "",
     examType: editData?.examType || "",
-    year: editData?.year || new Date().getFullYear().toString(),
+    year: editData?.year || new Date().getFullYear(),
     marks: editData?.marks || "",
-    duration: editData?.duration || "",
+    duration: editData?.duration ? (typeof editData.duration === 'string' ? editData.duration.replace(' hours', '') : editData.duration) : "",
     file: null,
   });
 
+  const [classes, setClasses] = useState([]);
+  const [subjects, setSubjects] = useState([]);
   const [dragActive, setDragActive] = useState(false);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Load classes from backend
+  useEffect(() => {
+    const loadClasses = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+        const response = await axios.get(`${API_URL}/classes`, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {}
+        });
+        setClasses(response.data.data || response.data || []);
+      } catch (error) {
+        console.error("Error loading classes:", error);
+        // Fallback to hardcoded classes if API fails
+        setClasses(["Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"]);
+      }
+    };
+    loadClasses();
+  }, []);
+
+  // Load subjects when class changes
+  useEffect(() => {
+    if (formData.className) {
+      const loadSubjects = async () => {
+        try {
+          const token = localStorage.getItem("token");
+          const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+          
+          // Find the selected class to get its subjects
+          const classResponse = await axios.get(`${API_URL}/classes`, {
+            headers: token ? { Authorization: `Bearer ${token}` } : {}
+          });
+          const classData = classResponse.data.data || classResponse.data || [];
+          const selectedClass = classData.find(cls => 
+            cls._id === formData.className || cls.name === formData.className
+          );
+          
+          if (selectedClass && selectedClass.subjects) {
+            setSubjects(selectedClass.subjects);
+          } else {
+            // Fallback subjects
+            setSubjects(["Mathematics", "Physics", "Chemistry", "Biology", "Computer Science", "English", "History", "Geography"]);
+          }
+        } catch (error) {
+          console.error("Error loading subjects:", error);
+          // Fallback subjects
+          setSubjects(["Mathematics", "Physics", "Chemistry", "Biology", "Computer Science", "English", "History", "Geography"]);
+        }
+      };
+      loadSubjects();
+    }
+  }, [formData.className]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    // Ensure duration is always treated as a number
+    const processedValue = name === 'duration' ? (value === '' ? '' : Number(value)) : value;
+    setFormData(prev => ({ ...prev, [name]: processedValue }));
     // Clear error when user starts typing
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: "" }));
@@ -122,7 +177,7 @@ export default function UploadAnswerPaperModal({ open, onClose, onSave, editData
     if (validateForm()) {
       setIsSubmitting(true);
       try {
-        await onSave(formData, editData?.id);
+        await onSave(formData, editData?._id);
       } finally {
         setIsSubmitting(false);
       }
@@ -402,7 +457,7 @@ export default function UploadAnswerPaperModal({ open, onClose, onSave, editData
                 >
                   <option value="">Select Class</option>
                   {classes.map(cls => (
-                    <option key={cls} value={cls}>{cls}</option>
+                    <option key={cls._id || cls} value={cls._id || cls}>{cls.name || cls}</option>
                   ))}
                 </select>
                 {errors.className && (
@@ -600,7 +655,7 @@ export default function UploadAnswerPaperModal({ open, onClose, onSave, editData
                   color: "var(--text-main)",
                 }}>
                   <Clock size={16} color="var(--accent-primary)" />
-                  Duration (minutes) *
+                  Duration (hours) *
                 </label>
                 <input
                   type="number"
@@ -608,7 +663,7 @@ export default function UploadAnswerPaperModal({ open, onClose, onSave, editData
                   value={formData.duration}
                   onChange={handleChange}
                   className="input-field-glass"
-                  placeholder="Enter duration in minutes"
+                  placeholder="Enter duration in hours"
                   min="1"
                   style={{
                     border: errors.duration ? "1px solid #ef4444" : "",

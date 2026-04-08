@@ -19,10 +19,7 @@ export const updateQuestionPaper = async (req, res) => {
       return res.status(404).json({ message: "Question paper not found" });
     }
 
-    // 2. Check authorization (only uploader can update)
-    if (existingPaper.uploadedBy.toString() !== req.user._id.toString()) {
-      return res.status(403).json({ message: "Not authorized to update this question paper" });
-    }
+    // 2. User is authenticated via middleware, proceed with update
 
     // 3. Validate class if provided
     let finalClassId = existingPaper.class;

@@ -1,4 +1,5 @@
 import AnswerPaper from '../../Model/AnswerPaper.js';
+import Class from '../../Model/classModel.js';
 import fs from 'fs';
 import path from 'path';
 
@@ -12,17 +13,24 @@ const createAnswerPaper = async (req, res) => {
 
     // Handle both string class names and ObjectIds
     let classId = className;
+    
     if (typeof className === 'string' && className.match(/^[0-9a-fA-F]{24}$/)) {
       // It's already an ObjectId, use as is
       classId = className;
     } else {
       // It's a string class name, try to find by name
-      // For now, we'll store the string directly
-      // In a real app, you'd have a classes collection to look up the ObjectId
+      try {
+        const classDoc = await Class.findOne({ name: className });
+        if (classDoc) {
+          classId = classDoc._id;
+        }
+      } catch (error) {
+        console.log('Class lookup failed, using string value:', error.message);
+      }
     }
 
     // Create new answer paper
-    const answerPaper = new AnswerPaper({
+    const answerPaperData = {
       studentName,
       studentId,
       class: classId,
@@ -32,9 +40,15 @@ const createAnswerPaper = async (req, res) => {
       totalMarks,
       duration,
       pdfUrl: `/uploads/${req.file.filename}`,
-      fileName: req.file.originalname,
-      uploadedBy: req.user?.id || 'system'
-    });
+      fileName: req.file.originalname
+    };
+
+    // Only add uploadedBy if there's a valid user
+    if (req.user && req.user.id) {
+      answerPaperData.uploadedBy = req.user.id;
+    }
+
+    const answerPaper = new AnswerPaper(answerPaperData);
 
     await answerPaper.save();
 

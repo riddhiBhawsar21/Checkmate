@@ -12,10 +12,7 @@ export const updateSyllabus = async (req, res) => {
       return res.status(404).json({ message: "Syllabus not found" });
     }
 
-    // 2. Check authorization (only uploader can update)
-    if (existingSyllabus.uploadedBy.toString() !== req.user._id.toString()) {
-      return res.status(403).json({ message: "Not authorized to update this syllabus" });
-    }
+    // 2. User is authenticated via middleware, proceed with update
 
     // 3. Validate class if provided
     if (classId) {

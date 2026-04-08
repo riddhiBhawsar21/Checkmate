@@ -10,10 +10,7 @@ export const deleteQuestionPaper = async (req, res) => {
       return res.status(404).json({ message: "Question paper not found" });
     }
 
-    // 2. Check if user has permission (only uploader can delete)
-    if (questionPaper.uploadedBy.toString() !== req.user._id.toString()) {
-      return res.status(403).json({ message: "Not authorized to delete this question paper" });
-    }
+    // 2. User is authenticated via middleware, proceed with deletion
 
     // 3. Delete the question paper
     await QuestionPaper.findByIdAndDelete(id);

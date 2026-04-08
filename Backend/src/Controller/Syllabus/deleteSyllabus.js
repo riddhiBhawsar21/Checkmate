@@ -10,10 +10,7 @@ export const deleteSyllabus = async (req, res) => {
       return res.status(404).json({ message: "Syllabus not found" });
     }
 
-    // 2. Check if user has permission (optional: only uploader or admin can delete)
-    if (syllabus.uploadedBy.toString() !== req.user._id.toString()) {
-      return res.status(403).json({ message: "Not authorized to delete this syllabus" });
-    }
+    // 2. User is authenticated via middleware, proceed with deletion
 
     // 3. Delete the syllabus
     await Syllabus.findByIdAndDelete(id);

@@ -41,11 +41,11 @@ const answerPaperSchema = new mongoose.Schema({
   },
   pdfUrl: {
     type: String,
-    required: true
+    required: false
   },
   fileName: {
     type: String,
-    required: true
+    required: false
   },
   uploadedBy: {
     type: mongoose.Schema.Types.ObjectId,

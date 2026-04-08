@@ -465,6 +465,15 @@ body {
   }
 }
 
+/* ================= ACTION BUTTONS ================= */
+.action-btns {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
 /* ================= FORM ELEMENTS ================= */
 .add-btn {
   background: var(--accent-primary);
@@ -870,9 +879,11 @@ h2 {
   
   /* Touch-friendly interactions */
   .action-btns {
-    flex-direction: column;
+    display: flex;
+    flex-direction: row;
     gap: 4px;
-    align-items: stretch;
+    align-items: center;
+    justify-content: center;
   }
   
   .action-btns button {

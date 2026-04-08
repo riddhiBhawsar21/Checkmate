@@ -54,10 +54,11 @@ export default function AnswerPaper() {
       data.append("class", formData.className);
       data.append("subject", formData.subject);
       data.append("examType", formData.examType);
-      data.append("year", formData.year);
-      data.append("totalMarks", formData.marks);
+      data.append("year", Number(formData.year));
+      data.append("totalMarks", Number(formData.marks) || 0);
       data.append("duration", formData.duration);
-      if (formData.file) {
+      
+            if (formData.file) {
         data.append("file", formData.file);
       }
 
@@ -194,7 +195,7 @@ export default function AnswerPaper() {
                     <td><span className="badge-glass">{p.examType}</span></td>
                     <td><div className="flex-center"><Calendar size={13} style={{marginRight: '6px', color: 'var(--accent-secondary)'}}/> {p.year}</div></td>
                     <td className="marks-cell"><div className="flex-center"><Award size={13} style={{marginRight: '6px', color: '#fbbf24'}}/> {p.totalMarks}</div></td>
-                    <td><div className="flex-center"><Clock size={13} style={{marginRight: '6px', color: 'var(--text-dim)'}}/> {p.duration}</div></td>
+                    <td><div className="flex-center"><Clock size={13} style={{marginRight: '6px', color: 'var(--text-dim)'}}/> {p.duration} hours</div></td>
                     <td className="file-cell">
                       {p.pdfUrl ? (
                         <a
