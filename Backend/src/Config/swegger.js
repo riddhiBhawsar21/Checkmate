@@ -5,8 +5,9 @@ const options = {
   definition: {
     openapi: "3.0.0",
     info: {
-      title: "User API",
+      title: "Educational Management System API",
       version: "1.0.0",
+      description: "Complete API documentation for managing syllabus, question papers, answer sheets, and users"
     },
     servers: [
       {

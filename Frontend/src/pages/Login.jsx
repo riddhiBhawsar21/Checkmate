@@ -107,8 +107,10 @@ const LoginPage = () => {
           justify-content: center;
           align-items: center;
           min-height: 100vh;
+          min-height: 100dvh;
           width: 100vw;
           position: relative;
+          padding: 16px;
         }
         .login-page-container::before {
           content: "";
@@ -130,6 +132,23 @@ const LoginPage = () => {
            border: 1px solid rgba(255, 255, 255, 0.1);
            border-radius: 24px;
            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (max-width: 768px) {
+          .login-glass-card {
+            max-width: 90%;
+            padding: 30px 25px;
+            margin: 20px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .login-glass-card {
+            max-width: 95%;
+            padding: 25px 20px;
+            margin: 10px;
+            border-radius: 16px;
+          }
         }
         .login-header-section {
           text-align: center;
@@ -182,6 +201,18 @@ const LoginPage = () => {
           letter-spacing: 0.5px;
           margin-bottom: 5px;
         }
+
+        @media (max-width: 768px) {
+          .login-page-title {
+            font-size: 24px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .login-page-title {
+            font-size: 20px;
+          }
+        }
         .login-form {
           display: flex;
           flex-direction: column;
@@ -194,7 +225,8 @@ const LoginPage = () => {
           font-weight: 500;
         }
         .login-action-btn {
-          width: 50%;
+          width: 100%;
+          max-width: 220px;
           margin: 20px auto 0;
           display: flex;
           justify-content: center;

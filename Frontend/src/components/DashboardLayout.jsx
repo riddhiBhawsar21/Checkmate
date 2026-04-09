@@ -14,7 +14,9 @@ import {
   Sun,
   Moon,
   Search,
-  FileCheck
+  FileCheck,
+  Menu,
+  X
 } from "lucide-react";
 import "../styles/global.css";
 import { getProfileThunk, logout } from "../redux/slices/authSlice";
@@ -25,6 +27,7 @@ import profilePic from "../assets/profile_refined.png";
 
 export default function DashboardLayout({ children }) {
   const [open, setOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const dropdownRef = useRef(null);
@@ -72,7 +75,12 @@ export default function DashboardLayout({ children }) {
         <div className="blob blob-3"></div>
       </div>
 
-      <aside className="sidebar">
+      {/* Mobile Sidebar Overlay */}
+      {sidebarOpen && (
+        <div className="mobile-sidebar-overlay" onClick={() => setSidebarOpen(false)}></div>
+      )}
+
+      <aside className={`sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
         <div className="sidebar-brand">
           <div className="brand-logo-container-sidebar">
             <div className="logo-glow-sidebar"></div>
@@ -104,6 +112,9 @@ export default function DashboardLayout({ children }) {
       <main className="main">
         <header className="navbar">
           <div className="navbar-left">
+            <button className="mobile-menu-toggle" onClick={() => setSidebarOpen(!sidebarOpen)}>
+              {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
             <h3>Overview</h3>
           </div>
 
@@ -155,6 +166,8 @@ export default function DashboardLayout({ children }) {
       <style>{`
         .dashboard {
           height: 100vh;
+          height: 100dvh;
+          min-height: 100svh;
           overflow: hidden;
         }
         
@@ -323,6 +336,17 @@ export default function DashboardLayout({ children }) {
 
         /* Responsive Dashboard Layout */
         @media (max-width: 768px) {
+          .dashboard {
+            padding: 12px;
+            gap: 12px;
+          }
+
+          .navbar {
+            padding: 0 14px;
+            height: 72px;
+            margin-bottom: 12px;
+          }
+
           .premium-glass-dropdown {
             width: 240px;
             right: -10px;
@@ -352,6 +376,18 @@ export default function DashboardLayout({ children }) {
         }
 
         @media (max-width: 480px) {
+          .dashboard {
+            padding: 8px;
+            gap: 8px;
+          }
+
+          .navbar {
+            padding: 0 10px;
+            height: 64px;
+            margin-bottom: 10px;
+            border-radius: 16px;
+          }
+
           .premium-glass-dropdown {
             width: 200px;
             right: -20px;
@@ -463,6 +499,105 @@ export default function DashboardLayout({ children }) {
 
         .theme-toggle-navbar:active {
           transform: scale(0.95);
+        }
+
+        /* Mobile Sidebar Styles */
+        .mobile-sidebar-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0, 0, 0, 0.5);
+          z-index: 9998;
+          display: none;
+        }
+
+        .mobile-menu-toggle {
+          display: none;
+          background: rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          border-radius: 8px;
+          padding: 8px;
+          margin-right: 12px;
+          cursor: pointer;
+          color: var(--text-main);
+          transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle:hover {
+          background: rgba(255, 255, 255, 0.15);
+          border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        @media (max-width: 768px) {
+          .mobile-sidebar-overlay {
+            display: block;
+          }
+
+          .mobile-menu-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 9999;
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+          }
+
+          .sidebar.sidebar-open {
+            left: 0;
+          }
+
+          .main {
+            margin-left: 0;
+            width: 100%;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+          }
+
+          .navbar-left h3 {
+            font-size: 18px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .sidebar {
+            width: 250px;
+            left: -250px;
+          }
+
+          .mobile-menu-toggle {
+            padding: 6px;
+          }
+
+          .navbar-left h3 {
+            font-size: 16px;
+          }
+
+          .main {
+            width: 100%;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+          }
+
+          .content {
+            overflow-y: visible;
+            max-height: none;
+          }
         }
 
         /* Navbar Right Section */

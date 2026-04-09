@@ -120,6 +120,71 @@ export default function Profile() {
       </div>
 
       <style>{`
+        .profile-wrapper {
+          display: grid;
+          grid-template-columns: 350px 1fr;
+          gap: 24px;
+        }
+        
+        @media (max-width: 1024px) {
+          .profile-wrapper {
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+          }
+        }
+        
+        @media (max-width: 768px) {
+          .profile-wrapper {
+            grid-template-columns: 1fr;
+            gap: 16px;
+          }
+        }
+        
+        .profile-side-card {
+          padding: 30px;
+        }
+        
+        @media (max-width: 1024px) {
+          .profile-side-card {
+            padding: 25px;
+          }
+        }
+        
+        @media (max-width: 768px) {
+          .profile-side-card {
+            padding: 20px;
+          }
+        }
+        
+        .profile-main-card {
+          padding: 30px;
+        }
+        
+        @media (max-width: 1024px) {
+          .profile-main-card {
+            padding: 25px;
+          }
+        }
+        
+        @media (max-width: 768px) {
+          .profile-main-card {
+            padding: 20px;
+          }
+        }
+        
+        .info-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+          .info-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+          }
+        }
+        
         .section-title-box {
           display: flex;
           align-items: center;
@@ -128,10 +193,25 @@ export default function Profile() {
           border-bottom: 1px solid var(--glass-border);
           padding-bottom: 15px;
         }
+        
+        @media (max-width: 768px) {
+          .section-title-box {
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+          }
+        }
+        
         .section-title-box h3 {
           font-size: 20px;
           font-weight: 700;
           margin: 0;
+        }
+        
+        @media (max-width: 768px) {
+          .section-title-box h3 {
+            font-size: 18px;
+          }
         }
         .user-stats-minimal {
           display: flex;
@@ -141,16 +221,32 @@ export default function Profile() {
           border-radius: 20px;
           border: 1px solid var(--glass-border);
         }
+        
+        @media (max-width: 768px) {
+          .user-stats-minimal {
+            padding: 16px;
+            border-radius: 16px;
+          }
+        }
+        
         .stat-unit {
           display: flex;
           flex-direction: column;
           align-items: center;
         }
+        
         .stat-count {
           font-size: 20px;
           font-weight: 800;
           color: var(--text-main);
         }
+        
+        @media (max-width: 768px) {
+          .stat-count {
+            font-size: 18px;
+          }
+        }
+        
         .stat-label {
           font-size: 12px;
           color: var(--text-dim);
@@ -158,6 +254,13 @@ export default function Profile() {
           font-weight: 700;
           margin-top: 4px;
         }
+        
+        @media (max-width: 768px) {
+          .stat-label {
+            font-size: 11px;
+          }
+        }
+        
         .bio-text {
           color: var(--text-dim);
           line-height: 1.8;
@@ -166,6 +269,14 @@ export default function Profile() {
           padding: 20px;
           border-radius: 18px;
           border-left: 4px solid var(--accent-secondary);
+        }
+        
+        @media (max-width: 768px) {
+          .bio-text {
+            font-size: 14px;
+            padding: 16px;
+            border-radius: 14px;
+          }
         }
         .flex-center {
            display: flex;

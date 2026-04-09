@@ -27,10 +27,20 @@ export default function SyllabusForm({ onSubmit, onClose, editData }) {
 
   const loadClasses = async () => {
     try {
+      console.log("Loading classes...");
       const res = await fetchClasses();
-      setClasses(res.data || res);
+      console.log("Classes response:", res);
+      const classData = res.data || res;
+      console.log("Class data:", classData);
+      setClasses(classData);
     } catch (err) {
-      console.log(err);
+      console.error("Error loading classes:", err);
+      // Fallback classes for testing
+      setClasses([
+        { _id: "1", name: "Class 8", subjects: ["Mathematics", "Science", "English"] },
+        { _id: "2", name: "Class 9", subjects: ["Mathematics", "Physics", "Chemistry", "English"] },
+        { _id: "3", name: "Class 10", subjects: ["Mathematics", "Physics", "Chemistry", "Biology", "English"] }
+      ]);
     }
   };
 

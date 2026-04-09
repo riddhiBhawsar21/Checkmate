@@ -214,9 +214,32 @@ const SettingsPage = () => {
       <style>{`
         .settings-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
           gap: 24px;
-          padding: 24px;
+          padding: 16px 0 24px;
+        }
+
+        @media (max-width: 1200px) {
+          .settings-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 12px 0 20px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .settings-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+            padding: 10px 0 16px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .settings-grid {
+            gap: 12px;
+            padding: 8px 0 12px;
+          }
         }
 
         .settings-section {
@@ -233,6 +256,20 @@ const SettingsPage = () => {
           border-bottom: 1px solid var(--glass-border);
         }
 
+        @media (max-width: 768px) {
+          .settings-header {
+            gap: 12px;
+            padding-bottom: 12px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .settings-header {
+            gap: 10px;
+            padding-bottom: 10px;
+          }
+        }
+
         .settings-icon {
           width: 40px;
           height: 40px;
@@ -244,11 +281,37 @@ const SettingsPage = () => {
           color: white;
         }
 
+        @media (max-width: 768px) {
+          .settings-icon {
+            width: 36px;
+            height: 36px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .settings-icon {
+            width: 32px;
+            height: 32px;
+          }
+        }
+
         .settings-header h3 {
           font-size: 18px;
           font-weight: 600;
           color: var(--text-main);
           margin: 0;
+        }
+
+        @media (max-width: 768px) {
+          .settings-header h3 {
+            font-size: 16px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .settings-header h3 {
+            font-size: 14px;
+          }
         }
 
         .settings-header p {
@@ -257,12 +320,36 @@ const SettingsPage = () => {
           margin: 4px 0 0 0;
         }
 
+        @media (max-width: 768px) {
+          .settings-header p {
+            font-size: 13px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .settings-header p {
+            font-size: 12px;
+          }
+        }
+
         .settings-item {
           display: flex;
           align-items: center;
           justify-content: space-between;
           padding: 16px 0;
           border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+          .settings-item {
+            padding: 12px 0;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .settings-item {
+            padding: 10px 0;
+          }
         }
 
         .settings-item:last-child {
@@ -281,10 +368,34 @@ const SettingsPage = () => {
           margin-bottom: 4px;
         }
 
+        @media (max-width: 768px) {
+          .settings-label {
+            font-size: 14px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .settings-label {
+            font-size: 13px;
+          }
+        }
+
         .settings-description {
           font-size: 14px;
           color: var(--text-dim);
           margin: 0;
+        }
+
+        @media (max-width: 768px) {
+          .settings-description {
+            font-size: 12px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .settings-description {
+            font-size: 11px;
+          }
         }
 
         .theme-toggle-btn {

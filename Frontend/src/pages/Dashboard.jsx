@@ -115,10 +115,50 @@ export default function Dashboard() {
           overflow: hidden;
         }
 
+        @media (max-width: 1024px) {
+          .hero-section {
+            padding: 35px 30px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .hero-section {
+            flex-direction: column;
+            text-align: center;
+            padding: 30px 20px;
+            gap: 20px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .hero-section {
+            padding: 25px 16px;
+            gap: 16px;
+          }
+        }
+
         .hero-text h1 {
           font-size: 36px;
           margin: 0 0 10px 0;
           font-weight: 800;
+        }
+
+        @media (max-width: 1024px) {
+          .hero-text h1 {
+            font-size: 32px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .hero-text h1 {
+            font-size: 28px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .hero-text h1 {
+            font-size: 22px;
+          }
         }
 
         .highlight {
@@ -135,9 +175,51 @@ export default function Dashboard() {
           margin-bottom: 30px;
         }
 
+        @media (max-width: 1024px) {
+          .hero-text p {
+            font-size: 17px;
+            max-width: 450px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .hero-text p {
+            font-size: 16px;
+            max-width: 100%;
+            margin-bottom: 25px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .hero-text p {
+            font-size: 14px;
+            margin-bottom: 20px;
+          }
+        }
+
         .hero-actions {
           display: flex;
           gap: 15px;
+        }
+
+        @media (max-width: 1024px) {
+          .hero-actions {
+            gap: 12px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .hero-actions {
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .hero-actions {
+            gap: 10px;
+          }
         }
 
         .add-btn {
@@ -167,8 +249,54 @@ export default function Dashboard() {
           gap: 20px;
         }
 
+        @media (max-width: 1200px) {
+          .stats-grid {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .stats-grid {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .stats-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+          }
+        }
+
+        @media (max-width: 360px) {
+          .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 10px;
+          }
+        }
+
         .stat-card {
           padding: 25px;
+        }
+
+        @media (max-width: 1024px) {
+          .stat-card {
+            padding: 22px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .stat-card {
+            padding: 18px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .stat-card {
+            padding: 14px;
+          }
         }
 
         .stat-header {
@@ -222,8 +350,40 @@ export default function Dashboard() {
           gap: 20px;
         }
 
+        @media (max-width: 1024px) {
+          .activity-section {
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .activity-section {
+            grid-template-columns: 1fr;
+            gap: 15px;
+          }
+        }
+
         .activity-card {
           padding: 25px;
+        }
+
+        @media (max-width: 1024px) {
+          .activity-card {
+            padding: 22px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .activity-card {
+            padding: 18px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .activity-card {
+            padding: 16px;
+          }
         }
 
         .section-header {
